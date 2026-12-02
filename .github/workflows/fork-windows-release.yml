@@ -170,10 +170,7 @@ jobs:
             (Join-Path $dist "pdfcraft-$env:VERSION-windows-x64-portable.zip"),
             (Join-Path $dist "SHA256SUMS.txt")
           )
-          $notes = @"
-PdfCraft $env:VERSION (Windows x64) built from upstream ``storytold/pdfcraft`` ``release`` with PR #1591 applied (legacy Windows CryptoAPI CSP signing support for Viafirma Fortress / FirmaCloud / Entrust / desktopID certificates).
-Built from commit ``$env:SHA`` on branch ``elvira-release``.
-"@
+          $notes = "PdfCraft $env:VERSION (Windows x64) built from upstream storytold/pdfcraft release with PR #1591 applied (legacy Windows CryptoAPI CSP signing support for Viafirma Fortress / FirmaCloud / Entrust / desktopID certificates). Built from commit $env:SHA on branch elvira-release."
           gh release view $tag --repo $env:GITHUB_REPOSITORY *> $null
           if ($LASTEXITCODE -eq 0) {
             gh release upload $tag @assets --clobber --repo $env:GITHUB_REPOSITORY
